@@ -1,6 +1,147 @@
-@import "reset.css";
-@import "font.css";
-@import "variables.css";
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("../assets/fonts/WorkSans-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors */
+  --ink: #202633;
+  --muted: #434b5f;
+  --line: #e9ebf1;
+  --surface: #f0f1f5;
+  --surface-hover: var(--line);
+  --traficar: #7014ad;
+  --readme-brand: #2361e9;
+  --teamapp: #007bf5;
+  --teamapp-surface: #f6f7f9;
+  --readme: var(--readme-brand);
+  --readme-paragraph: var(--muted);
+  --readme-surface: #f8f9ff;
+  --readme-surface-strong: #edf2ff;
+  --readme-border: #e4e6f5;
+  --project-navigation: #0c0f16;
+  --project-navigation-hover: var(--white);
+  --white: #ffffff;
+  --black: var(--project-navigation);
+  --scrollbar-track: var(--surface);
+  --scrollbar-thumb: var(--label);
+  --label: #8891a8;
+  --footer-text: #bbc1d0;
+  --header-background: var(--white);
+  --text-on-color-muted: rgba(255, 255, 255, 0.78);
+  --line-on-color: rgba(233, 235, 241, 0.2);
+  --text-on-color: var(--line);
+  --project-card-meta: rgba(255, 255, 255, 0.5);
+  --resume-tag-background: var(--surface-hover);
+  --resume-tag-text: var(--muted);
+  --resume-more-hover: var(--project-navigation);
+  --resume-ink: var(--project-navigation);
+  --resume-heading: var(--ink);
+  --resume-text: var(--muted);
+  --resume-muted: var(--label);
+  --resume-icon: var(--footer-text);
+  --resume-line: var(--line);
+  --resume-active: var(--surface-hover);
+  --resume-hover: rgba(240, 241, 245, 0.2);
+
+  /* Typography */
+  --font-family-sans: "Inter", system-ui, sans-serif;
+  --font-family-readme: "Work Sans", system-ui, sans-serif;
+  --font-weight-paragraph: 450;
+  --font-weight-regular: 450;
+  --font-weight-semibold: 550;
+  --font-weight-medium: 650;
+  --font-weight-bold: 650;
+  --font-weight-readme-regular: 400;
+  --font-weight-readme-semibold: 600;
+  --readme-heading-l-size: 30px;
+  --readme-heading-m-size: 22px;
+  --readme-heading-s-size: 18px;
+  --readme-text-m-size: 16px;
+  --readme-text-s-size: 14px;
+  --readme-text-xs-size: 12px;
+  --readme-heading-line-height: normal;
+  --readme-text-line-height: 1.5;
+  --readme-text-xs-line-height: 1.4;
+
+  /* Repeated dimensions */
+  --size-1: 1.2px;
+  --size-3: 3px;
+  --size-4: 4px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-32: 32px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-52: 52px;
+  --size-54: 54px;
+  --size-56: 56px;
+  --size-64: 64px;
+  --size-96: 96px;
+  --size-112: 112px;
+  --size-120: 120px;
+  --size-560: 560px;
+  --content-width: 1120px;
+  --mobile-gutter: 20px;
+}
 
 html {
   font-family: var(--font-family-sans);
