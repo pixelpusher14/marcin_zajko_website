@@ -66,6 +66,7 @@ a {
   --traficar: #7014ad;
   --readme-brand: #2361e9;
   --teamapp: #007bf5;
+  --gamefound: #21b56d;
   --teamapp-surface: #f6f7f9;
   --readme: var(--readme-brand);
   --readme-paragraph: var(--muted);
@@ -812,6 +813,12 @@ a:focus-visible {
   background: var(--teamapp);
 }
 
+.project-card--gamefound,
+.case-study-hero--gamefound {
+  color: var(--white);
+  background: var(--gamefound);
+}
+
 .project-card__content {
   position: relative;
   z-index: 2;
@@ -878,9 +885,15 @@ a:focus-visible {
 
 .project-card--teamapp .project-card__image,
 .project-card--traficar .project-card__image,
-.project-card--readme .project-card__image {
+.project-card--readme .project-card__image,
+.project-card--gamefound .project-card__image {
   width: 461px;
   aspect-ratio: 461 / 382;
+}
+
+.project-card--gamefound .project-card__image {
+  width: 523px;
+  aspect-ratio: 523 / 314;
 }
 
 .project-card__mockup {
@@ -924,6 +937,147 @@ a:focus-visible {
   width: 171.1%;
 }
 
+.project-card--gamefound .project-card__background {
+  right: auto;
+  left: -20%;
+  width: 36%;
+  opacity: 0.8;
+}
+
+.project-card--gamefound .project-card__logo {
+  width: 390px;
+}
+
+.project-card--gamefound .project-card__mockup {
+  object-fit: contain;
+  translate: 42px 0;
+}
+
+.case-study-hero--gamefound {
+  position: relative;
+  display: block;
+  height: 558px;
+  min-height: 558px;
+  padding: 0;
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.case-study-hero--gamefound .gamefound-hero__decoration {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 100px);
+  left: calc(50% + 20px);
+  width: 248px;
+  height: 210px;
+  opacity: 0.18;
+  transform: translateY(-50%);
+}
+
+.case-study-hero--gamefound .case-study-hero__content {
+  position: absolute;
+  top: 236px;
+  left: max(var(--size-24), calc((100% - 1148px) / 2));
+  z-index: 2;
+  width: min(505px, calc(100% - var(--size-48)));
+}
+
+.case-study-hero--gamefound .case-study-hero__content > p {
+  margin: 0;
+  color: var(--text-on-color-muted);
+  font-size: var(--size-24);
+  line-height: 1.2;
+  opacity: 0.82;
+}
+
+.case-study-hero--gamefound h1 {
+  height: 102px;
+  margin: var(--size-24) 0 0;
+  font-size: clamp(64px, 9vw, 96px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.case-study-hero--gamefound h1 img {
+  width: min(390px, 100%);
+  height: auto;
+}
+
+.case-study-hero--gamefound .case-study-hero__mockup-frame {
+  position: absolute;
+  top: 160px;
+  right: max(calc((100% - 1148px) / 2 - 156px), 0px);
+  z-index: 3;
+  width: min(720px, max(420px, 50vw));
+}
+
+.case-study-hero--gamefound .case-study-hero__mockup {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.case-study-hero--gamefound + .case-study-introduction {
+  display: block;
+  width: min(calc(var(--content-width) + var(--size-28)), calc(100% - var(--size-48)));
+  max-width: none;
+  padding: 200px 0 0;
+}
+
+.case-study-hero--gamefound + .case-study-introduction article,
+.case-study-hero--gamefound + .case-study-introduction article:first-child,
+.case-study-hero--gamefound + .case-study-introduction article:last-child {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  gap: 78px;
+  padding: 72px 0;
+  border-bottom: var(--size-1) solid var(--line);
+  border-left: 0;
+}
+
+.case-study-hero--gamefound + .case-study-introduction article:first-child {
+  padding-top: 0;
+}
+
+.case-study-hero--gamefound + .case-study-introduction article:last-child {
+  padding-bottom: 72px;
+  border-bottom: 0;
+}
+
+.case-study-hero--gamefound + .case-study-introduction h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--size-12);
+  margin: 0;
+  color: var(--label);
+  font-size: var(--size-16);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.case-study-hero--gamefound + .case-study-introduction h2::before {
+  width: 9px;
+  height: 16px;
+  background: url("../assets/pages/gamefound/rec_mark_gamefound.svg") center / contain no-repeat;
+  content: "";
+  flex: 0 0 9px;
+}
+
+.case-study-hero--gamefound + .case-study-introduction p {
+  color: var(--ink);
+}
+
+.case-study-hero--gamefound + .case-study-introduction + .case-study-image {
+  width: 100%;
+  aspect-ratio: 1920 / 568;
+  height: auto;
+  margin-top: 148px;
+  object-fit: cover;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover .project-card__mockup {
     transform: translateX(calc(var(--size-4) * -1));
@@ -960,6 +1114,13 @@ a:focus-visible {
   width: 100%;
   max-height: var(--size-560);
   object-fit: contain;
+}
+
+@media (min-width: 801px) {
+  .case-study-hero--gamefound {
+    height: 558px;
+    min-height: 558px;
+  }
 }
 
 .case-study-hero--traficar,
@@ -1381,7 +1542,8 @@ a:focus-visible {
 }
 
 .case-study-hero--traficar .project-details,
-.case-study-hero--readme .project-details {
+.case-study-hero--readme .project-details,
+.case-study-hero--gamefound .project-details {
   gap: 0;
   flex-wrap: nowrap;
   width: max-content;
@@ -1394,19 +1556,22 @@ a:focus-visible {
 }
 
 .case-study-hero--traficar .project-details::-webkit-scrollbar,
-.case-study-hero--readme .project-details::-webkit-scrollbar {
+.case-study-hero--readme .project-details::-webkit-scrollbar,
+.case-study-hero--gamefound .project-details::-webkit-scrollbar {
   display: none;
 }
 
 .case-study-hero--traficar .project-details li,
-.case-study-hero--readme .project-details li {
+.case-study-hero--readme .project-details li,
+.case-study-hero--gamefound .project-details li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   line-height: 24px;
 }
 
-.case-study-hero--traficar .project-details li img {
+.case-study-hero--traficar .project-details li img,
+.case-study-hero--gamefound .project-details li img {
   flex: 0 0 24px;
   width: 24px;
   height: 24px;
@@ -1414,7 +1579,8 @@ a:focus-visible {
 }
 
 .case-study-hero--traficar .project-details li:not(:last-child)::after,
-.case-study-hero--readme .project-details li:not(:last-child)::after {
+.case-study-hero--readme .project-details li:not(:last-child)::after,
+.case-study-hero--gamefound .project-details li:not(:last-child)::after {
   width: var(--size-4);
   height: var(--size-4);
   border-radius: 50%;
@@ -2521,8 +2687,27 @@ a:focus-visible {
 }
 
 @media (max-width: 800px) {
+  html {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-study-page--teamapp {
+    overflow-x: clip;
+  }
+
   .project-card:hover .project-card__content {
     transform: none;
+    transition: none;
+  }
+
+  .project-card:hover .project-card__mockup {
+    transform: none;
+    transition: none;
   }
 
   .resume {
@@ -2554,11 +2739,16 @@ a:focus-visible {
   .project-card__image,
   .project-card--teamapp .project-card__image,
   .project-card--traficar .project-card__image,
-  .project-card--readme .project-card__image {
+  .project-card--readme .project-card__image,
+  .project-card--gamefound .project-card__image {
     align-self: end;
     justify-self: center;
     width: min(100%, 420px);
     max-width: none;
+  }
+
+  .project-card--gamefound .project-card__mockup {
+    translate: 0;
   }
 
   .project-navigation {
@@ -2575,6 +2765,62 @@ a:focus-visible {
   .case-study-hero--teamapp {
     height: 720px;
     min-height: 720px;
+  }
+
+  .case-study-hero--gamefound {
+    display: flex;
+    height: 720px;
+    min-height: 720px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 96px var(--size-24) 0;
+  }
+
+  .case-study-hero--gamefound .case-study-hero__content {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+  }
+
+  .case-study-hero--gamefound .case-study-hero__mockup-frame {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    align-self: center;
+    width: min(480px, 100%);
+    margin-top: var(--size-24);
+    scale: 1.2;
+    translate: 20px 24px;
+    transform-origin: top center;
+    transform: none;
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction {
+    width: calc(100% - var(--size-48));
+    padding-top: clamp(120px, calc(100vw - 306px), 300px);
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction article,
+  .case-study-hero--gamefound + .case-study-introduction article:first-child,
+  .case-study-hero--gamefound + .case-study-introduction article:last-child {
+    grid-template-columns: 1fr;
+    gap: var(--size-20);
+    padding: var(--size-48) 0;
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction article:first-child {
+    padding-top: 0;
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction article:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction + .case-study-image {
+    margin-top: var(--size-96);
   }
 
   .case-study-hero--traficar .case-study-hero__content,
@@ -2690,13 +2936,15 @@ a:focus-visible {
 
   .case-study-hero--traficar .project-details,
   .case-study-hero--readme .project-details,
-  .case-study-hero--teamapp .project-details {
+  .case-study-hero--teamapp .project-details,
+  .case-study-hero--gamefound .project-details {
     gap: var(--size-24);
   }
 
   .case-study-hero--traficar .project-details li:not(:last-child)::after,
   .case-study-hero--readme .project-details li:not(:last-child)::after,
-  .case-study-hero--teamapp .project-details li:not(:last-child)::after {
+  .case-study-hero--teamapp .project-details li:not(:last-child)::after,
+  .case-study-hero--gamefound .project-details li:not(:last-child)::after {
     margin-right: 0;
     margin-left: 0;
   }
@@ -3252,6 +3500,46 @@ a:focus-visible {
     top: 173px;
   }
 
+  .case-study-hero--gamefound .case-study-hero__content {
+    top: auto;
+    left: auto;
+    width: 100%;
+  }
+
+  .case-study-hero--gamefound {
+    height: 720px;
+    min-height: 720px;
+    padding: 120px var(--mobile-gutter) 0;
+  }
+
+  .case-study-hero--traficar h1,
+  .case-study-hero--readme h1,
+  .case-study-hero--gamefound h1 {
+    height: auto;
+  }
+
+  .case-study-hero--gamefound .case-study-hero__mockup-frame {
+    width: min(480px, 100%);
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+  }
+
+  .case-study-hero--gamefound + .case-study-introduction + .case-study-image {
+    margin-top: var(--size-64);
+    height: 320px;
+    object-fit: cover;
+  }
+
+  .case-study-page--gamefound .gamefound-office-image,
+  .case-study-page--traficar .case-study-image {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+  }
+
   .case-study-hero--traficar .case-study-hero__mockup,
   .case-study-hero--readme .case-study-hero__mockup {
     top: 380px;
@@ -3299,21 +3587,16 @@ a:focus-visible {
     padding-bottom: var(--size-112);
   }
 
-  .case-study-page--traficar .case-study-image {
-    height: 320px;
-    object-fit: cover;
-  }
-
   .teamapp-screen-gallery {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    row-gap: var(--size-32);
-    padding-right: var(--mobile-gutter);
-    padding-left: var(--mobile-gutter);
+    row-gap: var(--size-48);
+    padding-right: var(--size-32);
+    padding-left: var(--size-32);
   }
 
   .teamapp-screen-gallery img {
-    width: min(360px, 100%);
+    width: min(260px, 100%);
   }
 
   .teamapp-screen-gallery img:nth-child(even) {
@@ -3393,7 +3676,8 @@ a:focus-visible {
 
   .case-study-hero--traficar .project-details,
   .case-study-hero--readme .project-details,
-  .case-study-hero--teamapp .project-details {
+  .case-study-hero--teamapp .project-details,
+  .case-study-hero--gamefound .project-details {
     width: 100%;
     max-width: 100%;
     display: flex;
@@ -3411,7 +3695,8 @@ a:focus-visible {
   .project-card__image,
   .project-card--teamapp .project-card__image,
   .project-card--traficar .project-card__image,
-  .project-card--readme .project-card__image {
+  .project-card--readme .project-card__image,
+  .project-card--gamefound .project-card__image {
     align-self: end;
     justify-self: center;
     width: min(100%, 380px);
@@ -3429,7 +3714,8 @@ a:focus-visible {
 
   .case-study-hero--traficar .project-details li:not(:last-child)::after,
   .case-study-hero--readme .project-details li:not(:last-child)::after,
-  .case-study-hero--teamapp .project-details li:not(:last-child)::after {
+  .case-study-hero--teamapp .project-details li:not(:last-child)::after,
+  .case-study-hero--gamefound .project-details li:not(:last-child)::after {
     display: block;
     margin-left: 18px;
   }
@@ -3829,7 +4115,8 @@ a:focus-visible {
   right: 0;
   bottom: 0;
   left: 156px;
-  border-bottom: var(--size-1) solid var(--resume-line);
+  height: 1px;
+  background: var(--resume-line);
   content: "";
   pointer-events: none;
 }
@@ -3960,7 +4247,8 @@ a:focus-visible {
   right: 0;
   bottom: 0;
   left: 156px;
-  border-bottom: var(--size-1) solid var(--resume-line);
+  height: 1px;
+  background: var(--resume-line);
   content: "";
   pointer-events: none;
 }
@@ -4141,7 +4429,8 @@ a:focus-visible {
 
 .case-study-page--readme.scrolly-ready .scrolly-reveal,
 .case-study-page--traficar.scrolly-ready .scrolly-reveal,
-.case-study-page--teamapp.scrolly-ready .scrolly-reveal {
+.case-study-page--teamapp.scrolly-ready .scrolly-reveal,
+.case-study-page--gamefound.scrolly-ready .scrolly-reveal {
   opacity: 0;
   transform: translateY(var(--size-24));
   transition:
@@ -4151,7 +4440,8 @@ a:focus-visible {
 
 .case-study-page--readme.scrolly-ready .scrolly-reveal.is-visible,
 .case-study-page--traficar.scrolly-ready .scrolly-reveal.is-visible,
-.case-study-page--teamapp.scrolly-ready .scrolly-reveal.is-visible {
+.case-study-page--teamapp.scrolly-ready .scrolly-reveal.is-visible,
+.case-study-page--gamefound.scrolly-ready .scrolly-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -4210,7 +4500,8 @@ a:focus-visible {
 
   .case-study-page--readme.scrolly-ready .scrolly-reveal,
   .case-study-page--traficar.scrolly-ready .scrolly-reveal,
-  .case-study-page--teamapp.scrolly-ready .scrolly-reveal {
+  .case-study-page--teamapp.scrolly-ready .scrolly-reveal,
+  .case-study-page--gamefound.scrolly-ready .scrolly-reveal {
     opacity: 1;
     transform: none;
     transition-delay: 0ms;

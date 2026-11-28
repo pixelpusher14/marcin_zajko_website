@@ -1,5 +1,6 @@
 const caseStudyPage = document.querySelector(
-  ".case-study-page--readme, .case-study-page--traficar, .case-study-page--teamapp"
+  ".case-study-page--readme, .case-study-page--traficar, " +
+  ".case-study-page--teamapp, .case-study-page--gamefound"
 );
 
 const pageFrame = document.createElement("div");
